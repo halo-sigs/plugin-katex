@@ -2,7 +2,7 @@
 import { NodeViewWrapper, nodeViewProps } from "@halo-dev/richtext-editor";
 import { VButton } from "@halo-dev/components";
 import { computed, watch } from "vue";
-import IcOutlineTipsAndUpdates from "~icons/ic/outline-tips-and-updates";
+import IcOutlineLightbulb from "~icons/ic/outline-lightbulb";
 import IcOutlineFullscreen from "~icons/ic/outline-fullscreen";
 import IcOutlineFullscreenExit from "~icons/ic/outline-fullscreen-exit";
 import { ref } from "vue";
@@ -61,7 +61,7 @@ function onEditorChange(value: string) {
           shape="circle"
         >
           <template #icon>
-            <IcOutlineTipsAndUpdates />
+            <IcOutlineLightbulb />
           </template>
         </VButton>
       </div>
