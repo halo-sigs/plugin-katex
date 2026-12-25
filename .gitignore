@@ -10,6 +10,13 @@ logs/
 !gradle/wrapper/gradle-wrapper.jar
 bin/
 
+### Node
+node_modules/
+.eslintcache
+*.tsbuildinfo
+coverage/
+*.timestamp-*-*.mjs
+
 ### STS ###
 .apt_generated
 .classpath
@@ -63,14 +70,15 @@ nbdist/
 *.rar
 
 ### VSCode
-.vscode
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
 
 ### Local file
 application-local.yml
 application-local.yaml
 application-local.properties
 
-/admin-frontend/node_modules/
+/ui/build/
 /workplace/
-/src/main/resources/console/
-/src/main/resources/static/
+/src/main/resources/ui/

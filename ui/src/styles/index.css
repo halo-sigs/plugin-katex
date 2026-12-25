@@ -1,0 +1,8 @@
+@layer halo-plugins.plugin-katex.components {
+  .katex {
+    font-size: 1.21em;
+    line-height: 1.2;
+    text-indent: 0;
+    text-rendering: auto;
+  }
+}
