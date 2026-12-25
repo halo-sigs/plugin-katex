@@ -55,6 +55,10 @@
 
 ## 开发环境
 
+- Java 21+
+- Node.js >= 22.12.0
+- pnpm
+
 ```bash
 git clone git@github.com:halo-sigs/plugin-katex.git
 
@@ -67,14 +71,6 @@ git clone git@github.com:{your_github_id}/plugin-katex.git
 cd path/to/plugin-katex
 ```
 
-```bash
-# macOS / Linux
-./gradlew pnpmInstall
-
-# Windows
-./gradlew.bat pnpmInstall
-```
-
 ### 使用 Halo Server 运行（需 Docker 环境）
 
 ```bash
@@ -85,7 +81,15 @@ cd path/to/plugin-katex
 ./gradlew.bat haloServer
 ```
 
-### 使用 Halo Dev 运行
+另开终端启动 UI 开发构建：
+
+```bash
+cd ui
+pnpm install
+pnpm dev
+```
+
+### 构建
 
 ```bash
 # macOS / Linux
@@ -94,6 +98,10 @@ cd path/to/plugin-katex
 # Windows
 ./gradlew.bat build
 ```
+
+构建完成后，可以在 `build/libs` 目录找到插件 JAR 文件。
+
+### 使用 Halo Dev 运行
 
 修改 Halo 配置文件：
 

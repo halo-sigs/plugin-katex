@@ -17,44 +17,41 @@ import run.halo.app.theme.dialect.TemplateHeadProcessor;
 @RequiredArgsConstructor
 public class KaTeXHeadProcessor implements TemplateHeadProcessor {
 
-    static final PropertyPlaceholderHelper PROPERTY_PLACEHOLDER_HELPER =
-        new PropertyPlaceholderHelper("${", "}");
+    static final PropertyPlaceholderHelper PROPERTY_PLACEHOLDER_HELPER = new PropertyPlaceholderHelper("${", "}");
 
     private final PluginContext pluginContext;
 
     private final ReactiveSettingFetcher reactiveSettingFetcher;
 
     @Override
-    public Mono<Void> process(ITemplateContext context, IModel model,
-        IElementModelStructureHandler structureHandler) {
+    public Mono<Void> process(ITemplateContext context, IModel model, IElementModelStructureHandler structureHandler) {
         final IModelFactory modelFactory = context.getModelFactory();
         return getHeadTags()
-            .map(headTags -> {
-                model.add(modelFactory.createText(headTags));
-                return headTags;
-            })
-            .then();
+                .map(headTags -> {
+                    model.add(modelFactory.createText(headTags));
+                    return headTags;
+                })
+                .then();
     }
 
     private Mono<String> getHeadTags() {
         final Properties properties = new Properties();
         properties.setProperty("version", pluginContext.getVersion());
 
-        return reactiveSettingFetcher.fetch("basic", BasicConfig.class)
-            .map(basicConfig -> {
-                var headTags = """
+        return reactiveSettingFetcher.fetch("basic", BasicConfig.class).map(basicConfig -> {
+            var headTags = """
                     <!-- plugin-katex start -->
                     <link rel="stylesheet" href="/plugins/plugin-katex/assets/static/katex.min.css?version=${version}" />
                     """;
-                if (basicConfig.isEnable_frontend_katex()) {
-                    headTags += """
+            if (basicConfig.isEnable_frontend_katex()) {
+                headTags += """
                         <script src="/plugins/plugin-katex/assets/static/katex.min.js?version=${version}"></script>
                         """;
-                }
-                headTags += """
+            }
+            headTags += """
                     <!-- plugin-katex end -->
                     """;
-                return PROPERTY_PLACEHOLDER_HELPER.replacePlaceholders(headTags, properties);
-            });
+            return PROPERTY_PLACEHOLDER_HELPER.replacePlaceholders(headTags, properties);
+        });
     }
 }

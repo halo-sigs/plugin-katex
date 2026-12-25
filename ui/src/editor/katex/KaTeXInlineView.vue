@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
 import { nodeViewProps, NodeViewWrapper } from "@halo-dev/richtext-editor";
-import { VDropdown } from "@halo-dev/components";
+import { VPopover } from "@halo-dev/components";
 import { renderKatex } from "./render-katex";
 
 const props = defineProps(nodeViewProps);
@@ -24,7 +24,6 @@ onMounted(() => {
 });
 
 function onEditorChange(value: string) {
-  console.log("value", value);
   props.updateAttributes({ content: value });
 }
 </script>
@@ -35,11 +34,11 @@ function onEditorChange(value: string) {
     contenteditable="false"
     :class="{ 'katex-node-view-selected': props.selected }"
   >
-    <VDropdown
-      :classes="['no-padding']"
-      :distance="12"
+    <VPopover
+      v-model:open="showEditor"
       placement="bottom"
-      :shown="showEditor"
+      :offset="12"
+      content-class="!p-0"
     >
       <div class="katex-node-view-content-wrapper">
         <span
@@ -49,7 +48,7 @@ function onEditorChange(value: string) {
         ></span>
         <span v-else> 添加LaTeX公式 </span>
       </div>
-      <template #popper>
+      <template #content>
         <div class="katex-inline-view-code">
           <VCodemirror
             :model-value="content"
@@ -58,36 +57,36 @@ function onEditorChange(value: string) {
           />
         </div>
       </template>
-    </VDropdown>
+    </VPopover>
   </node-view-wrapper>
 </template>
 <style>
-.katex-inline-container {
-  cursor: pointer;
-  padding: 0 0.25rem;
-  transition: background 0.2s;
-  display: inline-block;
-}
-
-.katex-node-view-selected .katex-node-view-content-wrapper {
-  background: #f2f2f2;
-}
-
-.katex-node-view-content-wrapper {
-  background: #f6f5f5;
-  display: inline-block;
-  padding: 3px;
-  border-radius: 3px;
-  &:hover {
-    background: #f2f2f2;
+@layer halo-plugins.plugin-katex.components {
+  .katex-inline-container {
+    cursor: pointer;
+    padding: 0 var(--ui-control-gap-xs);
+    transition: background 0.2s;
+    display: inline-block;
   }
-}
 
-.katex-inline-view-code {
-  width: 300px;
-}
+  .katex-node-view-content-wrapper {
+    background: var(--ui-color-surface-subtle);
+    display: inline-block;
+    padding: var(--ui-control-gap-xs);
+    border-radius: var(--ui-radius-sm);
+  }
 
-.no-padding {
-  padding: 0 !important;
+  .katex-node-view-content-wrapper:hover {
+    background: var(--ui-color-surface-hover);
+  }
+
+  .katex-node-view-selected .katex-node-view-content-wrapper,
+  .katex-node-view-selected .katex-node-view-content-wrapper:hover {
+    background: var(--ui-color-surface-selected);
+  }
+
+  .katex-inline-view-code {
+    width: min(18rem, calc(100vw - 2rem));
+  }
 }
 </style>

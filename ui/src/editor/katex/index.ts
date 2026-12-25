@@ -8,7 +8,7 @@ import {
   Editor,
   ToolboxItem,
   type Range,
-  ExtensionOptions,
+  type ExtensionOptions,
 } from "@halo-dev/richtext-editor";
 import KaTeXInlineView from "./KaTeXInlineView.vue";
 import KaTeXBlockView from "./KaTeXBlockView.vue";
