@@ -18,3 +18,4 @@ jobs:
       node-version: 24
       java-version: 21
       app-id: app-ISCsX
+      sync-github-readme: true
